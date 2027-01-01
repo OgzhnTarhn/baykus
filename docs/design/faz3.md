@@ -35,10 +35,10 @@ Faz 3 bunları **bir operatörün kullanacağı sisteme** çevirir:
 bir web ekranı videoyu oynatıp kutuları, takip numaralarını ve kamera uyarılarını gösterir; hepsi
 internete çıkmadan tek komutla (`docker compose up`) açılır.**
 
-Mülakat hikâyesi (demo): "M3OT videosu oynuyor; araçlar kutulu ve numaralı. IR kamerayı ekrandan 20 piksel
+Demo senaryosu: "M3OT videosu oynuyor; araçlar kutulu ve numaralı. IR kamerayı ekrandan 20 piksel
 kaydırıyorum; birkaç kare sonra 'IR hizasız' uyarısı çıkıyor, isterseniz sistem IR'yi kendisi kapatıyor.
 Motor C++; çıktısı Python referansıyla CI'da tolerans içinde karşılaştırılıyor; internet kablosu çekili
-çalışıyor." Hikâyenin dayandığı varsayım ("temiz karede alarm yok, 20 px kaymada alarm var") M3OT'ta
+çalışıyor." Senaryonun dayandığı varsayım ("temiz karede alarm yok, 20 px kaymada alarm var") M3OT'ta
 ölçülür (§4.7); ölçülmeden demo metni yazılmaz.
 
 ## 2. Hedefler

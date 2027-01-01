@@ -23,9 +23,8 @@ eğitildi; eksik olan, **hangi karede hangi kameranın bozuk olduğunu bilmek**.
 Faz 2'nin tek cümlesi: **Sistem her karede iki kameranın sağlığını ölçer, bozuk olanı modele vermez,
 operatöre nedenini söyler ve skorlarının gerçek doğruluğa denk gelmesini sağlar.**
 
-Mülakat hikâyesi: "IR kamera kaydığında modelim %27'ye düşüyordu. Yeniden eğitmeden, kameranın bozuk olduğunu
-fark edip o kanalı kapatan bir kapı ekledim; aynı koşulda %72'ye çıktı ve operatör 'IR hizasız' uyarısını
-gördü." (Sayılar Faz 1 ölçümlerinden; Faz 2 bunu kapıyla gerçekten ölçecek.)
+Beklenen etki: IR kamera kayınca model %27'ye düşüyor. Yeniden eğitmeden, kameranın bozuk olduğunu fark edip
+o kanalı kapatan bir kapı aynı koşulda %72'ye çıkarabilir ve operatör "IR hizasız" uyarısını görür. (Sayılar Faz 1 ölçümlerinden; Faz 2 bunu kapıyla gerçekten ölçecek.)
 
 ## 2. Hedefler
 

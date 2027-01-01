@@ -11,7 +11,7 @@ Notasyon: **[DOĞRULANDI]** kaynak kodda veya birincil kaynakta gördüm. **[KAY
 | # | Bulgu | Etki | Ne zaman |
 |---|---|---|---|
 | 1 | Ultralytics 4 kanallı modelde ilk katmana **RGB ağırlıklarını kopyalıyor, termal kanalı rastgele bırakıyor.** Spec'teki `rgb_mean` hazır değil; `random` da varsayılan değil. | E3/E3b tanımı yanlış | **H1 (Spike A)** |
-| 2 | Spec kamera kaybını **ölçüyor** (E6) ama modeli buna karşı **eğitmiyor.** Literatürdeki standart çözüm *modality dropout*. Erken füzyonun bir kanal sıfırlanınca çökmesi neredeyse kesin. | En güçlü mülakat hikâyesi eksik | H3 |
+| 2 | Spec kamera kaybını **ölçüyor** (E6) ama modeli buna karşı **eğitmiyor.** Literatürdeki standart çözüm *modality dropout*. Erken füzyonun bir kanal sıfırlanınca çökmesi neredeyse kesin. | Kamera kaybına çözüm eksik | H3 |
 | 3 | **ByteTrack-cpp'ye son commit Nisan 2024'te atılmış** (yaklaşık 2,5 yıldır sessiz). | Bağımlılık riski | H5-H6 |
 | 4 | Laptoptaki Ryzen 7 8845HS'in **NPU'su var.** Ryzen AI 1.8, bu nesilde (Hawk Point) CNN INT8'i destekliyor (ONNX Runtime Vitis AI EP). Spec bunu hiç kullanmıyor. | Edge tablosuna 3. donanım | H4 (spike) |
 | 5 | YOLO26 INT8'de kayıp **çalışma ortamına göre çok değişiyor.** Bir deploy reposunda TensorRT'de %5,65, ORT'de %0,72 mAP kaybı raporlanmış; fark detection head'in INT8'e çevrilmesinden geliyor. | INT8 tarifi eksik | H4 |
@@ -61,7 +61,7 @@ Spec'in §12.3 sağlamlık paketi "RGB = 0 veya IR = 0" senaryosunu ölçüyor, 
 - Aşırı modalite dengesizliği üzerine bir çalışma (arXiv 2505.22154), sahte bozulma ve tutarlılık kısıtıyla tek sensör kaybında kaçırma oranını %55'e kadar azaltıyor.
 - Düz modality dropout, iki modalite de varken performansı biraz düşürebiliyor. Bu da ölçülecek ilginç bir ödünleşim.
 
-**Öneri: E3c deneyi.** Erken füzyon + eğitimde olasılıkla (ör. p=0.15) RGB kanallarını ya da T kanalını sıfırlama. Maliyeti düşük: tek bir augmentation ve bir eğitim koşusu. Hikâye değeri çok yüksek: *"Termal kamera kapanınca erken füzyon X'e düştü; modality dropout ile Y'de kaldı, tam modalitede bedeli Z oldu."* Bu, spec §26'daki 2. mülakat hikâyesini ölçülmüş bir çözüme çeviriyor.
+**Öneri: E3c deneyi.** Erken füzyon + eğitimde olasılıkla (ör. p=0.15) RGB kanallarını ya da T kanalını sıfırlama. Maliyeti düşük: tek bir augmentation ve bir eğitim koşusu. Hikâye değeri çok yüksek: *"Termal kamera kapanınca erken füzyon X'e düştü; modality dropout ile Y'de kaldı, tam modalitede bedeli Z oldu."*
 
 Teknik not [ÇIKARIM]: Ultralytics'e özel augmentation eklemek için custom `Dataset`/`Trainer` alt sınıfı veya callback gerekir. "İç API'ye yama yok" kuralına uyan yol alt sınıf yazmak; ADR ister.
 
@@ -168,12 +168,11 @@ Bunların hiçbiri RGB-T füzyonu, kırılımlı dürüst ölçüm ve sağlamlı
 - **Video hattı:** NVIDIA DeepStream (GStreamer üstünde decode → TensorRT → tracker → metadata). Orin NX'te INT8 YOLO 12-18 ms/kare. Endüstride video "klasördeki görüntüler" değil, RTSP akışı olarak geliyor.
 - **Meta veri:** STANAG 4609 / MISB ST 0601 KLV. Her karenin platform konumu, yönelimi ve kamera bakış açısı video içinde taşınıyor; tespitler buradan **coğrafi koordinata** çevriliyor. Python'da `klvdata` kütüphanesi (paretech/klvdata) var.
 
-### 5.2 İlanlar
-- Baykar Yapay Zeka Mühendisi ilanı: **C++ ve Python'a iyi derecede hâkimiyet**, algoritma/veri yapıları, matematik-geometri; tercihen PyTorch, **Linux sistem programlama, gerçek zamanlı sistemler**, Git. TensorRT/Jetson/ROS adı geçmiyor. Spec'in C++ motoru ve gecikme ölçümü bu ilanla doğrudan örtüşüyor.
-- ASELSAN 2026 alımlarında "Görüntü İşleme Yazılım Tasarım Mühendisi" ve "Yapay Zeka Geliştirme ve Uygulama Mühendisi" pozisyonları var. STM ilanı erişime kapalıydı (403).
+### 5.2 Öne çıkan teknik beklentiler
+- C++ ve Python birlikte, PyTorch, Linux sistem programlama ve gerçek zamanlı sistemler. Spec'in C++ motoru ve gecikme ölçümü bununla örtüşüyor.
 
 ### 5.3 Lisans gerçeği
-Savunma şirketleri kapalı ürün çıkarıyor. AGPL'li Ultralytics bu ürünlerde **Enterprise lisans olmadan kullanılamaz.** Bu yüzden sektörde Apache/MIT lisanslı RF-DETR, D-FINE ve RT-DETR'a ilgi artıyor. Portfolyo için AGPL sorun değil (spec §7.6 doğru). Ancak ADR 0001'e "üretimde bu seçim lisans yüzünden değişir; alternatifler şunlar" diye bir paragraf eklemek mülakatta olgunluk gösterir.
+Savunma şirketleri kapalı ürün çıkarıyor. AGPL'li Ultralytics bu ürünlerde **Enterprise lisans olmadan kullanılamaz.** Bu yüzden sektörde Apache/MIT lisanslı RF-DETR, D-FINE ve RT-DETR'a ilgi artıyor. Açık kaynak bir proje için AGPL sorun değil (spec §7.6 doğru). Ancak ADR 0001'e "üretimde bu seçim lisans yüzünden değişir; alternatifler şunlar" diye bir paragraf eklenmeli.
 
 ### 5.4 TEKNOFEST 2026 Havacılıkta Yapay Zeka (gerçek görevler)
 Takvim: şartname 16.02.2026, başvuru 28.02, ön tasarım raporu 22.04, simülasyon 16.07, final 18-20.09.2026.
@@ -302,7 +301,6 @@ Açık kaynak takım repolarında (ör. Darülmu-AI-limin/BlackScope) yaygın ya
 - Teledyne FLIR Prism SKR — https://dronelife.com/2026/04/08/teledyne-flir-oem-upgrades-prism-skr-software-for-autonomous-target-recognition/
 - Prism C-UAS — https://dronexl.co/2026/05/01/teledyne-flir-prism-c-uas-drones/
 - STANAG 4609 — https://impleotv.com/2025/03/11/stanag-4609-isr-video/ · klvdata: https://github.com/paretech/klvdata
-- Baykar Yapay Zeka Mühendisi — https://kariyer.baykartech.com/tr/acik-pozisyonlar/detay/yapay-zeka-muhendisi
 - TEKNOFEST Havacılıkta Yapay Zeka — https://teknofest.org/tr/yarismalar/havacilikta-yapay-zeka-yarismasi/
 - BlackScope (TEKNOFEST 2026 takım reposu) — https://github.com/Darulmu-AI-limin/TEKNOFEST2026-HavaciliktaYZ-OTR
 - İzinli lisanslı dedektörler — https://github.com/roboflow/rf-detr · https://github.com/Peterande/D-FINE · https://github.com/lyuwenyu/RT-DETR
@@ -332,7 +330,7 @@ Açık kaynak takım repolarında (ör. Darülmu-AI-limin/BlackScope) yaygın ya
 - **Bootstrap / hızlı değerlendirme:**
   - `hotcoco` (MIT) pycocotools'un Rust'la yazılmış yerine geçen sürümü. Kırılımlı değerlendirme, bootstrap güven aralıklı model karşılaştırması ve ECE sunuyor. Ama çok yeni ve küçük (16★); bağımlılık olarak riskli.
   - `faster-coco-eval` (Apache-2.0, 147★) yaklaşık 4 kat hızlı.
-  - Öneri: referans olarak pycocotools kalsın. Bootstrap'ı kendimiz yazalım: `COCOeval.evaluateImg` görüntü başına sonuçları bir kez hesaplar, yeniden örneklemede sadece `accumulate` tekrarlanır. Hem ucuz hem mülakat malzemesi.
+  - Öneri: referans olarak pycocotools kalsın. Bootstrap'ı kendimiz yazalım: `COCOeval.evaluateImg` görüntü başına sonuçları bir kez hesaplar, yeniden örneklemede sadece `accumulate` tekrarlanır. Hem ucuz hem şeffaf.
 
 ### 10.4 Kaynaklar (ikinci tur)
 - Colab ücretsiz katman sınırları — https://joshthompson.co.uk/ai/google-colab-2026-guide-free-compute-automations-pro-tips/
