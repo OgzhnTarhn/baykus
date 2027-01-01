@@ -19,4 +19,4 @@ DroneVehicle her görüntü çifti için iki ayrı etiket seti veriyor: RGB ve I
 ## Sonuçlar (iyi / kötü / risk)
 - İyi: Gece ve karanlık gece ölçümü anlamlı; literatürdeki yaygın tercihle uyumlu.
 - Kötü: RGB modelleri, RGB'de görünmeyen nesneler yüzünden IR setinde dezavantajlı. Bu yüzden E5 zorunlu.
-- Risk: Etiket seti seçimi skorları birkaç puan oynatabilir. Mülakatta anlatılacak ilk hikâye tam olarak bu (spec §26).
+- Risk: Etiket seti seçimi skorları birkaç puan oynatabilir. Bu yüzden iki setle de ölçülüp raporlanır.

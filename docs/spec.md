@@ -28,12 +28,12 @@
 18. [Paketleme, kapalı ağ ve CI](#18-paketleme-kapalı-ağ-ve-ci)
 19. [Repo yapısı](#19-repo-yapısı)
 20. [Proje yönetimi](#20-proje-yönetimi)
-21. [Claude Code ile çalışma düzeni](#21-claude-code-ile-çalışma-düzeni)
+21. [Çalışma düzeni](#21-çalışma-düzeni)
 22. [Takvim ve issue listesi](#22-takvim-ve-issue-listesi)
 23. [Riskler ve B planları](#23-riskler-ve-b-planları)
 24. [1. hafta doğrulama listesi ve açık kararlar](#24-1-hafta-doğrulama-listesi-ve-açık-kararlar)
-25. [Stratejik not: TEKNOFEST 2027](#25-stratejik-not-teknofest-2027)
-26. [Proje bitince: CV, README, tanıtım](#26-proje-bitince-cv-readme-tanıtım)
+25. [TEKNOFEST 2027](#25-teknofest-2027)
+26. [Proje bitince: README](#26-proje-bitince-readme)
 27. [Kaynaklar](#27-kaynaklar)
 
 ---
@@ -68,11 +68,11 @@ Eğitim kuralı (kullanıcı kararı, 2026-10-16): bir eğitim ancak son sistemd
 H1 doğrulamalarıyla değişenler: §8.2 ölçülmüş hâle getirildi; §24 maddeleri kapandı; depolama (ADR 0004: işlenmiş veri private Kaggle veri setinde) ve aydınlatma (ADR 0005: gündüz eşiği elle etiketli örnekle) kesinleşti. Colab T4 oturumu Python 3.13 ile geliyor (Spike C) → paket aralığı H2'de genişletilir.
 
 ### v4.0 (2026-10-07)
-Kaynak: kullanıcıyla kapsam görüşmesi, ADR 0006. Kullanıcının kaygısı projenin "herkes bunu yapmış" diye görülmesi; istediği fark hem kendi yöntemi hem operasyonel zekâ; süre uzayabilir.
+Kaynak: kapsam görüşmesi, ADR 0006. Ayırt edici yan: kendi yöntemi ve operasyonel zekâ.
 
 | Konu | v3.0 | **v4.0** | Neden |
 |---|---|---|---|
-| Süre | 10 hafta (13 Ara bitiş) | **5 faz, ~7 ay** (30 Nis 2027 bitiş). Faz 1 = v3.0 H1-H5, değişmeden | İki yeni katman; hedef Haziran 2027 mezuniyeti |
+| Süre | 10 hafta (13 Ara bitiş) | **5 faz, ~7 ay** (30 Nis 2027 bitiş). Faz 1 = v3.0 H1-H5, değişmeden | İki yeni katman |
 | İddia | Dürüst ölçüm + uçtan uca sistem | + **güvenilirlik farkındalığı** (Faz 2) + **hareketli hedef** (Faz 4) | Ayırt edicilik (§3.2) |
 | Hareketli/duran araç | Ek hedef 1 | **Faz 4'ün çekirdeği** | Operasyonel zekâ, TEKNOFEST görevi |
 | Makale | Kapsam dışı | İsteğe bağlı (arXiv, Faz 5) | Faz 2 yöntemi yayınlanabilir sonuç verebilir |
@@ -81,12 +81,12 @@ Kaynak: kullanıcıyla kapsam görüşmesi, ADR 0006. Kullanıcının kaygısı 
 | ADR numaraları | 0006 gecikme, 0007 takip | 0006 kapsam genişletme; gecikme **0007**, takip **0008** | Kronolojik sıra |
 
 ### v3.0 (2026-10-05)
-Kaynak: `docs/research/2026-10-04-derin-arastirma.md` (§1-§10). Kullanıcı kararları: süre 10 hafta; eğitim Colab'da ve kullanıcı tarafından; Claude kod, plan ve notebook hazırlar.
+Kaynak: `docs/research/2026-10-04-derin-arastirma.md` (§1-§10). Kararlar: süre 10 hafta; eğitim Colab'da.
 
 | Konu | v2.3 | **v3.0** | Neden |
 |---|---|---|---|
 | Süre | 8 hafta | **10 hafta** (5 Eki-13 Ara), MVP H5'te | GPU bütçesi: tam eğitimler ≈ 70-90 T4 saati; haftada en fazla 2 eğitim |
-| Kamera kaybı | Sadece ölçülüyordu (E6) | **E3c modality dropout** ile eğitiliyor (FR-T7) | Literatürde standart çözüm; en güçlü mülakat hikâyesi |
+| Kamera kaybı | Sadece ölçülüyordu (E6) | **E3c modality dropout** ile eğitiliyor (FR-T7) | Literatürde standart çözüm |
 | Geç füzyon | Sabit WBF ağırlığı | + **E4b** aydınlatmaya göre ağırlık | GPU gerektirmeyen, literatürle uyumlu iyileştirme |
 | Belirsizlik | Yok | **Bootstrap %95 güven aralığı + eşleştirilmiş fark** (FR-V8) | Tek seed ile 1-2 puanlık farklar anlamsız olabilir |
 | Veri setleri arası test | HIT-UAV, sadece IR modeli | **M3OT**, tüm modlar (S5, E7) | M3OT RGB-IR, araç, CC-BY-4.0 |
@@ -139,17 +139,17 @@ YOLO'yu bilmediğin için **§4'te sıfırdan bir YOLO özeti** var.
 ## 2. Amaç, hedef ve başarı kriterleri
 
 ### 2.1 Amaç
-Mezuniyette (Haziran 2027) **Türk savunma sanayii** şirketlerinde (ASELSAN, HAVELSAN, Baykar, STM, TUSAŞ, Roketsan vb.) **ML / Yapay Zeka / Görüntü İşleme Mühendisi** pozisyonları için, ilanlarda en sık aranan becerileri tek bir projede kanıtlamak.
+Drone'dan çekilen RGB ve termal görüntüleri birleştirip araçları gece-gündüz bulan, bir kamera bozulunca da çalışan, laptop işlemcisinde ve internetsiz koşan bir sistemi uçtan uca kurmak ve her iddiayı ölçümle kanıtlamak.
 
-### 2.2 CV'de kapatılacak boşluklar
+### 2.2 Projenin kapsadığı teknik konular
 
-| Boşluk (şu anki CV) | Bu projede nasıl kapanıyor |
+| Konu | Bu projede nasıl ele alınıyor |
 |---|---|
-| PyTorch yok (sadece TF/Keras) | Ultralytics (PyTorch) ile eğitim, çok kanallı model, PyTorch tabanlı bozulma testleri |
-| Bilgisayarlı görü yok | Nesne tespiti, çok modlu füzyon, takip |
-| Edge / model optimizasyonu yok | ONNX, FP16/INT8, TensorRT, ölçülmüş hız-doğruluk tablosu |
-| C/C++ var ama somut ML kanıtı yok | C++ çıkarım motoru: ön işleme, çıktı çözümleme, WBF, takip, HTTP servisi |
-| Gerçek zamanlı / gömülü sistem dili yok | Gecikme bütçesi, p50/p95 ölçümü, kapalı ağda kurulum |
+| PyTorch | Ultralytics (PyTorch) ile eğitim, çok kanallı model, PyTorch tabanlı bozulma testleri |
+| Bilgisayarlı görü | Nesne tespiti, çok modlu füzyon, takip |
+| Edge / model optimizasyonu | ONNX, FP16/INT8, TensorRT, ölçülmüş hız-doğruluk tablosu |
+| C/C++ ile ML | C++ çıkarım motoru: ön işleme, çıktı çözümleme, WBF, takip, HTTP servisi |
+| Gerçek zamanlı çalışma | Gecikme bütçesi, p50/p95 ölçümü, kapalı ağda kurulum |
 
 ### 2.3 Başarı kriterleri (ölçülebilir)
 
@@ -169,21 +169,11 @@ Mezuniyette (Haziran 2027) **Türk savunma sanayii** şirketlerinde (ASELSAN, HA
 
 ## 3. Neden bu proje — araştırma özeti
 
-### 3.1 Savunma sanayii ML'de ne arıyor? (Ekim 2026 itibarıyla ilanlar ve programlar)
-
-| Alan | Kimler | Yoğunluk |
-|---|---|---|
-| **Görüntü işleme: termal + RGB tespit ve takip, edge (Jetson, TensorRT, ONNX, quantization), C++** | Baykar, STM, HAVELSAN, Roketsan, Lasersan, Artron; SSB SAYZEK programı | **En yüksek** |
-| Kapalı ağda Türkçe LLM | HAVELSAN (MAIN GPT) | Yükselen |
-| Arıza yönetimi / sistem sağlığı | ASELSAN | Orta |
-| RL / otonomi / sürü | Baykar, ASELSAN SST | Orta |
-| RF / elektronik harp | ASELSAN | Genelde elektrik-elektronik mezunlarına yönelik |
-
-İlanlarda ortak noktalar: **C++ ve Python birlikte**, PyTorch, Linux, gerçek zamanlı sistem, edge'e deploy.
+### 3.1 Uygulama alanı
 
 SSB'nin SAYZEK programında yapılan iş, bu projeyle neredeyse aynı: *"havadan termal ve RGB görüntülerde insan/araç tespiti; PyTorch, YOLO, ONNX, TensorRT, Jetson ile eğitim, sıkıştırma ve uç cihaz ölçümü."*
 
-**TEKNOFEST Havacılıkta Yapay Zeka Yarışması** da aynı alanda: hava aracı kamerasıyla taşıt ve insan tespiti, **RGB ve termal**, mAP@0.5 ile değerlendirme, **internetsiz ortamda kendi bilgisayarında çalıştırma zorunlu**. Savunma şirketlerindeki mülakatçılar bu yarışmayı yakından tanır (bkz. §25).
+**TEKNOFEST Havacılıkta Yapay Zeka Yarışması** da aynı alanda: hava aracı kamerasıyla taşıt ve insan tespiti, **RGB ve termal**, mAP@0.5 ile değerlendirme, **internetsiz ortamda kendi bilgisayarında çalıştırma zorunlu**. Ayrıntı: §25.
 
 ### 3.2 Dürüst durum tespiti
 - Bu alan **çok çalışılmış.** Onlarca DroneVehicle makalesi var, Jetson'da çalışan füzyon modelleri var, GitHub'da hazır RGB-T çerçeveleri var.
@@ -203,7 +193,7 @@ v4.0'da (ADR 0006) iki ayırt edici katman eklendi:
 
 ## 4. YOLO 101 — bu proje için bilmen gerekenler
 
-> Bu bölüm 1. hafta okuması. Burada geçen her kavramı mülakatta anlatabilecek seviyede bilmelisin.
+> Projede geçen temel kavramların kısa açıklaması.
 
 ### 4.1 Nesne tespiti nedir?
 Bir görüntü verildiğinde model, içindeki her nesne için şunları döndürür:
@@ -322,13 +312,13 @@ Eğitim sonunda `runs/detect/train/` klasörü oluşur. İçinde `weights/best.p
 | Python ortamı | **uv**, poetry, pip | **uv** + `pyproject.toml` | |
 | Kod kalitesi | **ruff**, **pre-commit**, pytest | Üçü de | |
 | Export / hızlandırma | ONNX, TensorRT, OpenVINO | **ONNX + TensorRT** (Ultralytics `export`). OpenVINO Intel'e özel olduğu ve laptop AMD olduğu için çıkarıldı. | INT8 kalibrasyonu `data` ve `fraction` parametreleriyle |
-| C++ çıkarım | ONNX Runtime + OpenCV; referans repolar: **YOLOs-CPP** (YOLO26 destekli, Python eşlik testli), TensorRT-YOLO | **Kendi motorumuz:** ONNX Runtime C++ + OpenCV. Mimari ve eşlik testi yaklaşımı için YOLOs-CPP referans | Motoru kendimiz yazıyoruz, mülakat değeri burada |
-| C++ takip | ByteTrack resmi C++ sürümü, ByteTrack-cpp (MIT, Eigen; son commit 2024-04) | **Kendi ByteTrack'imiz** (C++17, Eigen; Kalman + Macar + iki aşamalı eşleşme) | Bakımı durmuş bağımlılık yerine mülakat malzemesi |
+| C++ çıkarım | ONNX Runtime + OpenCV; referans repolar: **YOLOs-CPP** (YOLO26 destekli, Python eşlik testli), TensorRT-YOLO | **Kendi motorumuz:** ONNX Runtime C++ + OpenCV. Mimari ve eşlik testi yaklaşımı için YOLOs-CPP referans | Motoru kendimiz yazıyoruz |
+| C++ takip | ByteTrack resmi C++ sürümü, ByteTrack-cpp (MIT, Eigen; son commit 2024-04) | **Kendi ByteTrack'imiz** (C++17, Eigen; Kalman + Macar + iki aşamalı eşleşme) | Bakımı durmuş bağımlılık yerine kendi kodumuz |
 | Python takip | Ultralytics `track`, **roboflow/trackers** (Apache-2.0; SORT, ByteTrack, OC-SORT, BoT-SORT + `trackers eval`), BoxMOT (AGPL) | **roboflow/trackers ByteTrack** (C++ eşlik referansı ve HOTA/MOTA/IDF1) | Lisansı temiz, aktif |
 | Takip metrikleri | **TrackEval** (HOTA, MOTA, IDF1) | TrackEval | |
 | C++ derleme | CMake, vcpkg / Conan, FetchContent | **CMake + FetchContent** (GoogleTest, nlohmann/json, cpp-httplib); ONNX Runtime hazır paket; OpenCV ve Eigen sistem paketi | |
 | C++ kalite | clang-format, clang-tidy, GoogleTest | Üçü de | |
-| Web arayüzü | React / Next.js, Tailwind, shadcn/ui | **Next.js (App Router) + TypeScript + Tailwind + shadcn/ui** | Senin günlük stack'in |
+| Web arayüzü | React / Next.js, Tailwind, shadcn/ui | **Next.js (App Router) + TypeScript + Tailwind + shadcn/ui** | Yaygın ve bilinen araçlar |
 | Paketleme | Docker (multi-stage), Docker Compose | Aynısı, `internal` ağ ile | |
 | CI | GitHub Actions | GitHub Actions | |
 | Proje yönetimi | GitHub Projects / Jira | **GitHub Projects + Issues + Milestones** | |
@@ -686,7 +676,7 @@ tracking:
 | Hizasızlık (IR kaydırma) | 0, 5, 10, 20, 40 piksel | IR |
 | Kamera kaybı | RGB = 0 veya IR = 0 | Biri |
 
-Çıktı: her model için "bozulma şiddeti → mAP50" eğrisi ve özet tablo. Mülakattaki ana soru buradan çıkar: *"Termal kamera kapandığında hangi model ne kadar dayanıyor?"*
+Çıktı: her model için "bozulma şiddeti → mAP50" eğrisi ve özet tablo. Ana soru: *"Termal kamera kapandığında hangi model ne kadar dayanıyor?"*
 
 ### 12.4 Sonuç JSON şeması (`results/runs/<run_id>.json`)
 ```json
@@ -792,7 +782,7 @@ engine/
 ```
 
 ### 15.2 Kendimiz yazacaklarımız ve hazır kullanacaklarımız
-- **Biz yazıyoruz (mülakat malzemesi):** letterbox ön işleme, çıktı çözümleme, ~~NMS, WBF~~ (v4.5: yok), sağlık dedektörü ve zaman kuralı, kalibrasyon, ByteTrack (Kalman + atama), pipeline, zamanlama, HTTP katmanı, eşlik testi.
+- **Biz yazıyoruz:** letterbox ön işleme, çıktı çözümleme, ~~NMS, WBF~~ (v4.5: yok), sağlık dedektörü ve zaman kuralı, kalibrasyon, ByteTrack (Kalman + atama), pipeline, zamanlama, HTTP katmanı, eşlik testi.
 - **Hazır kullanıyoruz (sektör pratiği):** ONNX Runtime (çıkarım), OpenCV (görüntü), Eigen (lineer cebir), cpp-httplib (HTTP), nlohmann/json (JSON).
 
 ### 15.3 HTTP API sözleşmesi
@@ -946,7 +936,7 @@ baykus/
 - Dal adları: `feat/<no>-kisa-ad`, `exp/<no>-e3-early-fusion`, `fix/…`, `spike/…`
 - **Conventional Commits:** `feat(engine): add letterbox preprocess`
 - Küçük PR'lar (< 400 satır). Her PR bir issue kapatır.
-- Merge öncesi Claude Code ile `/code-review` yapılır.
+- Merge öncesi kod incelemesi yapılır (Claude Code `/code-review`).
 - Sürümler: `v0.1.0` (H5 MVP), `v0.2.0` (H8), `v1.0.0` (H10)
 
 ### 20.4 Tamamlanma tanımı (DoD)
@@ -985,61 +975,22 @@ Haftada **~15 saat**. Faz 1 (5 hafta, ~75 saat) için 2. hafta sonunda gerçek t
 
 ---
 
-## 21. Claude Code ile çalışma düzeni
+## 21. Çalışma düzeni
+
+Geliştirmede Claude Code kullanılır; kuralları [CLAUDE.md](../CLAUDE.md) dosyasında.
 
 ### 21.1 İlkeler
-1. **Claude Code yazar, sen anlarsın.** Her görev sonunda "bunu bana açıkla" de. Anlamadığın kod merge edilmez.
-2. **Çekirdek 3 parçayı önce sen yaz, Claude incelesin:** (a) IoU + NMS, (b) letterbox (Python ve C++), (c) WBF. Bunlar mülakatın en çok soru gelen yerleri.
-3. **Bir oturum = bir issue = bir dal.** Konu dağılırsa yeni oturum aç.
-4. **Plan önce:** Her hafta başında `docs/plans/H<n>.md` Claude Code ile yazılır, sen onaylarsın, sonra görev görev uygulanır.
-5. **Deterministik kodda TDD.**
-6. **GPU işini Claude Code yapamaz.** Script'leri o yazar, sen Colab'da çalıştırırsın, çıktıyı geri getirirsin.
-7. **Kanıtsız sayı yok.** Her metrik bir JSON'dan gelir.
+1. **Anlaşılmayan kod merge edilmez.**
+2. **Bir oturum = bir issue = bir dal.**
+3. **Plan önce:** her haftanın planı `docs/plans/H<n>.md`'de yazılır, onaylanır, sonra görev görev uygulanır.
+4. **Deterministik kodda TDD.**
+5. **Eğitim ve GPU işleri Colab'da** çalıştırılır.
+6. **Kanıtsız sayı yok.** Her metrik bir JSON'dan gelir; ölçülmemiş sonuç yazılmaz.
+7. **Giriş bilgileri, API anahtarları ve token'lar** hiçbir dosyaya yazılmaz.
 
-### 21.2 `CLAUDE.md` taslağı
-```markdown
-# baykus — Claude Code kuralları
-
-## Proje
-RGB+IR füzyonlu araç tespiti (YOLO26, HBB) + C++ çıkarım motoru + Next.js operatör ekranı.
-Tasarım: docs/spec.md · Haftalık plan: docs/plans/ · Kararlar: docs/adr/
-
-## Komutlar
-- Python ortam: `cd python && uv sync`
-- Python test/lint: `uv run pytest -q` · `uv run ruff check . && uv run ruff format --check .`
-- C++: `cmake -S engine -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build && ctest --test-dir build --output-on-failure`
-- UI: `cd ui && npm run lint && npm run build`
-- Sistem: `docker compose up --build`
-
-## Kurallar
-- Veri ve ağırlıkları ASLA commit etme (data/, runs/, mlruns/, *.pt, *.onnx, *.engine).
-- Deterministik kod için önce test yaz (IoU, NMS, WBF, letterbox, dönüşümler, bozulmalar).
-- Letterbox / normalize Python ve C++'ta birebir aynı; değişirse fixtures/expected yeniden üretilir.
-- Runtime kodu dış ağa çıkmaz; Ultralytics sync=False.
-- Metrik = results/**/*.json; kanıtsız sayı yazma, tahmin uydurma.
-- Test seti sadece final ölçümde; seçimler val ile.
-- Ultralytics'in iç API'lerine yama yapma; gerekiyorsa önce ADR öner.
-- Conventional Commits. Bitti demeden önce testleri çalıştır ve çıktıyı göster.
-
-## Colab
-Notebook = ince kabuk: Drive bağla → clone → `uv pip install -e python/` → `baykus-* --config ...`. İş mantığı notebook'a yazılmaz.
-Eğitim çıktıları (runs/, mlruns/) Drive'a yazılır; uzun eğitimler `resume=True` ile kaldığı yerden devam edebilmeli.
-Kaggle token'ı sadece Colab Secrets'tan okunur; hiçbir dosyaya yazılmaz.
+### 21.2 Colab döngüsü
 ```
-
-### 21.3 Bir görevin yaşam döngüsü
-```
-1. Issue → "Devam ediyor", dal aç
-2. Claude Code: "docs/plans/H1.md Görev 4'ü uygula (issue #7). Önce testleri yaz, çalıştır, kırmızı olduğunu göster."
-3. Test kırmızı → kod → test yeşil
-4. Sen: "Bu kodu satır satır açıkla. OBB→HBB dönüşümünde neden görüntü sınırına kırpıyoruz?"
-5. /code-review → düzeltmeler
-6. Commit → PR → CI yeşil → merge
-```
-
-### 21.4 Colab döngüsü
-```
-Laptop (Claude Code): config + kod + test → push
+Laptop: config + kod + test → push
    ↓
 Colab: 02_train notebook → Drive bağla → git pull → baykus-train --config configs/e3.yaml (önce --smoke)
    (oturum koparsa: aynı komut + resume → Drive'daki last.pt'den devam)
@@ -1048,11 +999,6 @@ Colab: 02_train notebook → Drive bağla → git pull → baykus-train --config
    ↓
 Laptop: JSON + mlruns'u indir → results/'a ekle → `mlflow ui` ile incele → experiments.md → PR
 ```
-
-### 21.5 Claude Code'a verilmeyecek işler
-- Kaggle/Google/GitHub giriş bilgileri, API anahtarları ve token'lar
-- Ölçülmemiş sonuçların yazılması
-- Çalıştırmadan "test geçti" denmesi
 
 ---
 
@@ -1070,14 +1016,14 @@ Laptop: JSON + mlruns'u indir → results/'a ekle → `mlflow ui` ile incele →
 
 **v4.6 (F4 Görev 15A-15D, 2026-10-28):** M3OT kapsamı için sevk edilen model **E3c-M** (E3c + M3OT train öğretmen etiketleriyle ince ayar, ADR 0010; M3OT val AP50 0,396 → 0,885, DroneVehicle val mAP50 0,841 → 0,845); takipçi eşikleri M3OT val'de HOTA kuralıyla (E3c-M ile 0,6 / 0,6, `docs/design/faz3.md`); isteğe bağlı parçalı çıkarım `tiles=4` motor ve API'de var, ama E3c-M ile val'de daha kötü (AP50 0,833, HOTA 0,597 · tam kare 0,652) → varsayılan her cihazda `tiles=1` (`docs/design/faz4-kapsama.md` §3 C). Ego maskesine yalnız ham skoru ≥ 0,6 tespitler girer (`ego.mask_min_score`).
 
-**v4.5:** H6-H9 tabloları tarihî kayıt; Faz 3'ün güncel görev listesi `docs/plans/F3.md` (37 görev). Farklar: #36 ve #37'deki **(S)** işaretleri kalktı (Faz 3'te bütün kodu Claude yazar, kullanıcı inceler); #37'nin YOLO11 NMS kısmı, #39 (C++ WBF) ve #41'in Python–C++ hız karşılaştırması kesildi; #46'da mod seçimi yok.
+**v4.5:** H6-H9 tabloları tarihî kayıt; Faz 3'ün güncel görev listesi `docs/plans/F3.md` (37 görev). Farklar: #36 ve #37'deki **(S)** işaretleri kalktı; #37'nin YOLO11 NMS kısmı, #39 (C++ WBF) ve #41'in Python–C++ hız karşılaştırması kesildi; #46'da mod seçimi yok.
 
 Aşağıdaki haftalık tablolar v3.0'dan. **H1-H5 = Faz 1** ve geçerli. **H6-H9 içeriği Faz 3'e, H10 içeriği Faz 5'e taşındı**; bu haftaların tarihleri ve sırası ilgili fazın tasarımında yeniden yazılır. Faz 2 ve Faz 4'ün GPU ihtiyacı kendi tasarımlarında tahmin edilip `docs/gpu-budget.md`'ye eklenir; Faz 1'in bütçesi değişmez.
 
 ### v3.0 haftalık takvim
 
 > Her haftanın bir **çıkış kriteri** var. Kriter karşılanmadan sonraki haftaya geçilmez.
-> **(S)** = önce sen yaz, Claude incelesin. **[GPU]** = kullanıcı Colab'da çalıştırır; Claude script/notebook/config hazırlar.
+> **(S)** = elle yazılması planlanan çekirdek parça. **[GPU]** = Colab'da çalıştırılır.
 > **İş bölümü:** GPU işleri arka planda koşarken CPU tarafı (kod, test, C++) paralel ilerler. C++ motoru eğitilmiş modele ihtiyaç duymadan COCO'lu `yolo26n` ile geliştirilir; eğitilmiş model hazır olunca sadece model dosyası değişir.
 
 | Hafta | Tarih (2026) | Tema | GPU (Colab) |
@@ -1203,7 +1149,6 @@ Aşağıdaki haftalık tablolar v3.0'dan. **H1-H5 = Faz 1** ve geçerli. **H6-H9
 | 49 | README son hali: GIF, mimari, sonuçlar, "dürüst ölçüm notları", sınırlamalar, atıflar | Gözden geçirildi |
 | 50 | 2-3 dakikalık demo videosu | Yayında |
 | 51 | Teknik yazı (TR + EN): "Gece görüşünde füzyon ve bozulan kamera" | Yayında |
-| 52 | CV ve LinkedIn güncellemesi (§26) | Güncellendi |
 
 **Çıkış:** S1-S9'un hepsi işaretli.
 
@@ -1234,7 +1179,7 @@ Hareketli / duran araç v4.0'da ek hedef olmaktan çıktı, Faz 4'ün çekirdeğ
 | M3OT'ta doğal kayma ya da gece kareleri demoyu bozar (v4.5) | Orta | Orta | Demo dizisi M3OT geliştirme bölümünde önceden sabit ölçütle seçilir; test sonucu yalnız raporlanır. |
 | Zaman aşımı | Yüksek | Yüksek | H5 MVP kapısı ve §20.6 kesme sırası |
 | AGPL | Düşük | Düşük | Açık portfolyo için uygun. README'de açıkça belirt. |
-| Kodu anlamadan ilerlemek | Orta | **Yüksek (mülakat)** | §21.1 ilkeleri ve DoD |
+| Kodu anlamadan ilerlemek | Orta | **Yüksek** | §21.1 ilkeleri ve DoD |
 | Faz 2 yöntemi sabit füzyona (E3c/E4b) göre anlamlı kazanç sağlamıyor | Orta | Orta | Olumsuz sonuç da raporlanır; yöntem "yenilik" diye değil ölçülmüş deneme olarak sunulur. Kalibrasyon ve arıza tespiti füzyon kazancından bağımsız değer taşır. Sentetik bozulmada çalışan dedektörün gerçek arızada çalışmaması sınırlama olarak yazılır; Faz 3'te M3OT dizilerinde niteliksel kontrol (v4.4). |
 | Uzun süre (~7 ay), dönem içi ders yükü, motivasyon kaybı | Orta | Yüksek | Her faz kendi sürümüyle biter (`v0.1.0` → `v1.0.0`); Ocak için Faz 3'e geniş süre; §20.6 kesme sırası |
 | M3OT'tan hareketli/duran etiketi türetilemiyor (iz sayısı az, kamera hareketi telafisi kötü) | Orta | Orta | Faz 4 tasarımında küçük bir alt kümede elle doğrulama; olmazsa niteliksel demo  — **v4.6:** etiketler türetildi ve kör insan örneklemiyle doğrulandı (val 72/73, test 80/80); kalan risk test dizilerinde duran araç olmaması (ADR 0009) |
@@ -1265,25 +1210,19 @@ Hareketli / duran araç v4.0'da ek hedef olmaktan çıktı, Faz 4'ün çekirdeğ
 
 ---
 
-## 25. Stratejik not: TEKNOFEST 2027
+## 25. TEKNOFEST 2027
 
 **Havacılıkta Yapay Zeka Yarışması** bu projeyle neredeyse aynı alanda:
 - Hava aracı kamerasıyla **taşıt ve insan tespiti**, RGB ve termal, mAP@0.5 ile değerlendirme
 - İnternetsiz ortamda kendi bilgisayarında çalıştırma zorunluluğu
 - Mezunlar da katılabiliyor. 2-5 kişilik takımlar.
 - 2026 takvimi örnek olarak: başvuru Şubat, rapor Nisan, simülasyon Temmuz, final Eylül
-- Ödüller 200-250 bin ₺ aralığında
 
-**Öneri:** Faz 3 bittiğinde (Ocak 2027) elinde hazır bir RGB-T tespit, takip ve internetsiz çalışma altyapısı olacak. **Şubat 2027'de GDSC çevrenden bir takımla TEKNOFEST 2027'ye başvurmak** doğal bir sonraki adım. v4.0'da Faz 4 (hareketli/duran araç, Şubat-Mart) başvuru dönemiyle çakışıyor ve yarışmanın taşıt görevine doğrudan hazırlık oluyor. Savunma şirketleri TEKNOFEST derecelerini çok yakından takip eder, Baykar başta olmak üzere. Bu projenin kapsamı değil, ama 1. haftada yarışmanın şartnamesini okuyup sınıf ve format seçimlerini uyumlu tutmak az maliyetli bir yatırım.
+Yarışma bu projenin kapsamında değil.
 
 ---
 
-## 26. Proje bitince: CV, README, tanıtım
-
-### CV maddesi taslağı
-> Köşeli parantezler ölçülen gerçek değerlerle doldurulacak. Ölçülmemiş sayı yazılmaz.
-
-**Baykuş — RGB-Thermal Aerial Detection:** YOLO26 ile drone görüntülerinde RGB ve termali birleştiren araç tespiti ve takibi. Füzyon, karanlık gece mAP50'sini tek RGB'ye göre [X] puan artırdı. Dört kamera arızası senaryosunda sağlamlık ölçüldü. Model INT8'e quantize edildi ([A] MB → [B] MB, ΔmAP50 [C]). Kendi yazılan C++ ONNX Runtime motoru, ByteTrack takibiyle birlikte laptop CPU'da [N] ms p50'de çalışıyor. Python ile eşliği CI'da test ediliyor, Docker ile internetsiz kuruluyor. PyTorch, Ultralytics, ONNX, TensorRT, C++17, Next.js.
+## 26. Proje bitince: README
 
 ### README iskeleti
 1. Tek cümle + demo GIF
@@ -1293,11 +1232,6 @@ Hareketli / duran araç v4.0'da ek hedef olmaktan çıktı, Faz 4'ün çekirdeğ
 5. 5 dakikada çalıştır (`docker compose up`)
 6. Tekrarlama (eğitim ve ölçüm komutları)
 7. Lisans ve atıflar
-
-### Mülakatta anlatılacak 3 hikâye
-1. "Etiket setini değiştirince skor şu kadar değişti; bu yüzden ikisini de raporladım."
-2. "Termal kamera kapanınca erken füzyon şuna düştü, geç füzyon ayakta kaldı; bu yüzden sahada şunu seçerdim."
-3. "INT8'de şu kadar hız kazandım, şu kadar doğruluk kaybettim; C++ ile Python çıktısının aynı olduğunu CI'da şöyle garanti ettim."
 
 ---
 
@@ -1351,10 +1285,5 @@ Hareketli / duran araç v4.0'da ek hedef olmaktan çıktı, Faz 4'ün çekirdeğ
 **Sektör / TEKNOFEST**
 - TEKNOFEST Havacılıkta Yapay Zeka — https://teknofest.org/tr/yarismalar/havacilikta-yapay-zeka-yarismasi/
 - Yarışma GitHub reposu — https://github.com/TEKNOFEST-YARISMALAR/havacilikta-yapay-zeka-yarismasi
-- Baykar Yapay Zeka Mühendisi — https://kariyer.baykartech.com/tr/acik-pozisyonlar/detay/yapay-zeka-muhendisi
-- Lasersan Senior Yapay Zeka Mühendisi — https://www.kariyer.net/is-ilani/lasersan-advanced-technology-systems-a-s-senior-yapay-zeka-muhendisi-4502677
-- STM Bilgisayarlı Görü Mühendisi — https://www.kariyer.net/is-ilani/stm-savunma-teknolojileri-muhendislik-ve-ticaret-a-uzman-kidemli-bilgisayarli-goru-muhendisi-3131069
-- HAVELSAN HTR Gömülü Linux — https://www.kariyer.net/is-ilani/havelsan-teknoloji-radar-htr-ar-ge-gomulu-linux-yazilim-muhendisi-4047658
-- ASELSAN 2026 alımları — https://www.isinolsa.com/aselsan-personel-alimi-ilani/
 - SAYZEK — https://sayzek.org.tr/en
 - SSB EVREN — https://www.aa.com.tr/tr/bilim-teknoloji/savunma-sanayisinin-milli-yapay-zeka-platformu-evren-kullanima-acildi/4070613
