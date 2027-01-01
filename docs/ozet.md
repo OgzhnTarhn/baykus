@@ -1,11 +1,10 @@
-# Baykuş — Nerede kaldık? (geri dönüş özeti)
+# Baykuş — Proje özeti
 
-> **Tarih:** 2026-10-18 · **Dal:** `f3` · Bu belge, projeye ara verip dönen biri için tek oturumda
-> okunacak bir özet. Ayrıntı her bölümün sonundaki bağlantılarda. Buradaki her sayı başka bir belgeden
+> Projeyi tek oturumda anlatan kısa belge; ayrıntı her bölümün sonundaki bağlantılarda. Sayılar başka belgelerden
 > (README, `docs/results*.md`, `docs/health.md`, `docs/experiments.md`) alındı; yeni ölçüm yok.
 >
-> **Güncelleme (2027-01-02):** proje `v1.0.0` ile bitti. Faz tablosu (§1) ve sağlık kapısı (§5) güncellendi; öbür
-> bölümler 18 Ekim 2026'daki hâliyle duruyor. Güncel durum: [README.md](../README.md), [details.md](details.md).
+> İlk hâli 2026-10-18'de yazıldı; faz tablosu (§1), durum (§2) ve sağlık kapısı (§5) 2027-01-02'de güncellendi.
+> Güncel sonuçlar: [README.md](../README.md), [details.md](details.md).
 
 ---
 
@@ -15,7 +14,6 @@ Drone'dan çekilmiş **normal (RGB)** ve **termal (IR)** görüntüleri birleşt
 (car, truck, bus, van, freight_car) gece-gündüz bulan bir sistem. Amaç yalnız iyi bir model değil:
 **bir kamera bozulunca da çalışan**, **laptop işlemcisinde gerçek zamana yakın** koşan, sonunda
 **C++ motoru + web ekranı + internetsiz kurulum** olan ve her sayısı ölçümle kanıtlı bir proje.
-Hedef: mezuniyette (Haziran 2027) savunma sanayiinde ML / görüntü işleme mühendisliği başvurusu.
 
 Proje 5 faza bölünmüş durumda (ADR 0006):
 
@@ -29,22 +27,13 @@ Proje 5 faza bölünmüş durumda (ADR 0006):
 
 ---
 
-## 2. Şu anki durum (git ve sıradaki adım)
+## 2. Şu anki durum
 
-- **Dal:** `f3` (yerelde; henüz push edilmedi). Üzerinde tek commit var: Faz 3 tasarımı
-  (`dc71be5`, [docs/design/faz3.md](design/faz3.md)).
-- **`main`:** Faz 2 sonuna kadar her şey içinde ve GitHub'a push edilmiş (`d0f58be`).
-- **Etiketler:** `v0.1.0` GitHub'da; **`v0.1.1` yalnız yerelde** (push bekliyor).
-- **Testler:** 486 test yeşil (`cd python; uv run pytest -q`, 2026-10-18).
-
-**Sıradaki adım senin:** Faz 3 tasarımını oku ve onayla (ya da değiştirmek istediklerini söyle).
-Onaydan sonra sırayla: `docs/plans/F3.md` planı yazılır → spec v4.5 güncellenir → kodlama başlar.
-
-Bekleyen push (sen "at" dersen yapılır): `git push origin f3 v0.1.1`
+Beş faz da bitti; son sürüm `v1.0.0`. Python, C++ motoru, operatör ekranı ve internetsiz kurulum CI'da sınanıyor.
 
 ---
 
-## 3. Bilmen gereken kavramlar (kısa sözlük)
+## 3. Kavramlar (kısa sözlük)
 
 | Terim | Ne demek | Bizde nerede |
 |---|---|---|
@@ -180,14 +169,11 @@ Ayrıntı: [health.md](health.md), [design/faz2.md](design/faz2.md).
 
 ---
 
-## 6. Faz 3 — sıradaki iş (tasarım, onay bekliyor)
+## 6. Faz 3 — sistem (tasarım özeti)
 
 Tek cümle: **Bir C++ motoru görüntü çiftlerini alır, araçları bulur, takip eder, kameraların
 sağlığını ölçer; bir web ekranı videoyu oynatıp kutuları, takip numaralarını ve kamera uyarılarını
 gösterir; hepsi internete çıkmadan `docker compose up` ile açılır.**
-
-Demo hikâyesi: M3OT videosu oynuyor, araçlar kutulu ve numaralı. Ekrandan IR'yi 20 px kaydırıyorsun;
-birkaç kare sonra "IR hizasız" uyarısı çıkıyor.
 
 | Parça | Ne | Not |
 |---|---|---|
@@ -204,17 +190,14 @@ export, yeni eğitim, kullanıcı girişi/veritabanı.
 **Kabul ölçütleri (ölçümden önce sabit):** tespit, letterbox, sağlık ve takip eşliği (Kabul 1-4);
 motorun uçtan uca p95 ≤ 100 ms (Kabul 5); internetsiz çalışma kanıtı (Kabul 6).
 
-**Süre:** ≈ 5-6 hafta, GPU gerekmez; yalnız bir **Colab CPU** oturumu (M3OT demo paketi hazırlamak).
-Sonunda `docs/system.md`, README güncellemesi ve `v0.2.0`.
-
-Ayrıntı: [design/faz3.md](design/faz3.md).
+Sonuçlar: [system.md](system.md). Ayrıntı: [design/faz3.md](design/faz3.md).
 
 ---
 
 ## 7. Kod haritası
 
 ```
-C:\baykus
+baykus/
 ├─ python/src/baykus/     Python paketi (her alt klasör bir CLI)
 │  ├─ data/               baykus-data   : kırpma, OBB→HBB, 4 kanallı TIFF, COCO, aydınlatma, M3OT
 │  ├─ train/              baykus-train  : Ultralytics eğitimi, modality dropout
@@ -227,28 +210,23 @@ C:\baykus
 │  ├─ report/             baykus-report : docs/results*.md tablolarını JSON'lardan üretir
 │  ├─ io.py, classes.py   ortak: görüntü okuma/yazma, sınıf sırası
 ├─ configs/               deney config'leri (e1…e3c, fusion, edge)
-├─ notebooks/colab/       00_setup → 08_health (eğitim/GPU işleri; sen çalıştırırsın)
+├─ notebooks/colab/       00_setup → 08_health (eğitim ve GPU işleri)
 ├─ results/               her sayının JSON kanıtı (config + commit + seed ile)
 └─ docs/                  spec, ADR'ler, planlar, raporlar, deney günlüğü
 ```
 
-Faz 3'te eklenecek: `engine/` (C++), `ui/` (Next.js), `docker/`, `docker-compose.yml`,
+Faz 3'te eklendi: `engine/` (C++), `ui/` (Next.js), `docker/`, `docker-compose.yml`,
 `.github/workflows/ci.yml`.
 
 ---
 
-## 8. Çalışma düzeni (hatırlatma)
+## 8. Çalışma ilkeleri
 
-- **İş bölümü:** Claude kod, test, plan ve notebook hazırlar; **eğitim ve GPU işlerini sen Colab'da
-  çalıştırırsın**, çıktıyı yapıştırırsın, hemen deney günlüğüne yazılır.
 - **Dürüst ölçüm kuralları:** kabul ölçütü ölçümden önce yazılır; seçim val'de, test bir kez; kanıtsız
   sayı yok; olumsuz sonuç da raporlanır.
 - **Yalınlık:** yalnız sevk edilecek şey eğitilir; notebook'larda yalnız karar adımları.
-- **Git:** her faz kendi dalında (`f3`); commit'ler atomik, Conventional Commits; sen "at" deyince
-  commit + push.
+- **Git:** her faz kendi dalında; commit'ler atomik, Conventional Commits.
 - **Komutlar:** `cd python; uv sync; uv run pytest -q; uv run ruff check .`
-- **Colab bütçesi:** 2026-10-17 akşamı 244,05 birim kalmıştı (T4 ≈ 1,07 / saat, A100 ≈ 5,3 / saat);
-  Faz 2 oturumunun harcaması ölçülmedi. Faz 3 GPU istemiyor. Ayrıntı: [gpu-budget.md](gpu-budget.md).
 
 ---
 
@@ -264,7 +242,7 @@ Faz 3'te eklenecek: `engine/` (C++), `ui/` (Next.js), `docker/`, `docker-compose
 | 0006 | Proje 5 faza bölündü (güvenilirlik + sistem + hareketli hedef + sunum) |
 | 0007 | Hedef donanım laptop CPU, p95 ≤ 100 ms, ≤ 1 puan kayıp → E3c · ONNX FP32 sevk edildi |
 
-Faz 3'te ADR 0008 (takip değerlendirmesi) eklenecek.
+Sonraki kararlar (0008-0011): [adr/](adr/).
 
 ---
 
@@ -279,7 +257,7 @@ Faz 3'te ADR 0008 (takip değerlendirmesi) eklenecek.
 
 ---
 
-## 11. Daha derine inmek istersen — okuma sırası
+## 11. Okuma sırası
 
 1. [README.md](../README.md) — sonuç tabloları, 10 dakika.
 2. [design/faz3.md](design/faz3.md) — Faz 3 tasarımı, 20 dakika.
