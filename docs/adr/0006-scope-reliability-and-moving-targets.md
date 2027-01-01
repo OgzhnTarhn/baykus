@@ -4,7 +4,7 @@
 - Tarih: 2026-10-07
 
 ## Bağlam
-Spec v3.0'ın iddiası "dürüst ölçüm + uçtan uca sistem" (§3.2). Alan çok çalışılmış: onlarca DroneVehicle makalesi, hazır RGB-T çerçeveleri, Jetson'da çalışan füzyon modelleri var. Kullanıcının kaygısı, projenin mülakatta "herkes bunu yapmış" diye görülmesi. İstediği fark iki türlü: **kendi önerdiği bir yöntem** ve **operatörün gerçekten kullanacağı bir sistem katmanı (operasyonel zekâ)**. Süre 13 Aralık 2026'dan sonraya uzayabilir; hedef mezuniyet (Haziran 2027).
+Spec v3.0'ın iddiası "dürüst ölçüm + uçtan uca sistem" (§3.2). Alan çok çalışılmış: onlarca DroneVehicle makalesi, hazır RGB-T çerçeveleri, Jetson'da çalışan füzyon modelleri var. Projeyi ayıracak fark iki türlü: **kendi önerdiği bir yöntem** ve **operatörün gerçekten kullanacağı bir sistem katmanı (operasyonel zekâ)**. Süre 13 Aralık 2026'dan sonraya uzayabilir.
 
 Mevcut plan bu iki yönün temelini zaten içeriyor: modality dropout (E3c), aydınlatmaya göre geç füzyon (E4b), sağlamlık paketi (E6), takip (ByteTrack) ve ek hedeflerde ilk sırada hareketli/duran araç ayrımı.
 
@@ -31,7 +31,7 @@ Faz 1, sonraki fazların ihtiyaç duyacağı birkaç küçük **kanca** ile uygu
 - **Kapsamı değiştirmemek:** Kullanıcının asıl kaygısını (ayırt edicilik) karşılamıyor.
 
 ## Sonuçlar (iyi / kötü / risk)
-- İyi: Mülakat hikâyesi güçleniyor: "Sistemim ne zaman yanıldığını biliyor, bunu operatöre söylüyor; araçların hareket edip etmediğini de ayırıyor." Faz 1 ve H1 işi tamamen korunuyor. Her faz kendi başına gösterilebilir bir sürümle bitiyor.
+- İyi: Sistem ne zaman yanılabileceğini operatöre söylüyor ve araçların hareket edip etmediğini ayırıyor. Faz 1 ve H1 işi tamamen korunuyor. Her faz kendi başına gösterilebilir bir sürümle bitiyor.
 - İyi: Faz 4, TEKNOFEST 2027 başvuru dönemiyle (Şubat) çakışıyor ve yarışmanın hareketli/duran taşıt görevine doğrudan hazırlık oluyor.
 - Kötü: Süre ~10 haftadan ~7 aya çıkıyor. Proje bitişi 30 Nisan 2027.
 - Risk: Faz 2'nin yöntemi sabit füzyona (E3c/E4b) göre anlamlı kazanç sağlamayabilir. Bu da bir sonuç olarak raporlanır; yöntem "yenilik" diye değil, ölçülmüş bir deneme olarak sunulur. Benzer bir fikir literatürde var (LER-YOLO, 2026, güvenilirlik haritası); Faz 2 tasarımında farkı açıkça yazılır.

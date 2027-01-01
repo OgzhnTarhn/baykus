@@ -32,7 +32,7 @@ sınırı, sayım hattı) motorda değerlendirilir; olaylar, alarmlar ve araç �
 yazılır. Ekran haritayı kareleri birleştirerek (göreli mozaik) etkileşimli çizer; araç kartı, bölge
 editörü, alarm paneli, olay zaman çizelgesi ve internetsiz dışa aktarma sunar.**
 
-Mülakat hikâyesi (demo): "Drone uçuyor, görüntü kayıyor. Düz çerçeveli kutular hareketli, kesikli kutular
+Demo senaryosu: "Drone uçuyor, görüntü kayıyor. Düz çerçeveli kutular hareketli, kesikli kutular
 park etmiş araçlar — kamera hareketi çıkarıldığı için. Yanda kareler birleşip bir harita oluşuyor; kaydırıp
 yakınlaştırıyorum. Kavşağa bir sayım hattı çekiyorum, yan sokağı yasak bölge, otoparkı 20 saniye bekleme
 sınırlı bölge yapıyorum. Yasak bölgeye giren araç kırmızı alarm veriyor, onaylıyorum; bir araca tıklayınca

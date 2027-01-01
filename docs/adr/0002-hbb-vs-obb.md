@@ -4,7 +4,7 @@
 - Tarih: 2026-10-05
 
 ## Bağlam
-DroneVehicle etiketleri döndürülmüş kutu (OBB) olarak geliyor ve literatürün büyük kısmı OBB ile raporluyor. Ancak projenin hedefi savunma sanayiindeki video tespit ve takip işlerine benzer bir sistem.
+DroneVehicle etiketleri döndürülmüş kutu (OBB) olarak geliyor ve literatürün büyük kısmı OBB ile raporluyor. Ancak projenin hedefi hava görüntüsünden video tespit ve takip yapan bir sistem.
 
 ## Karar
 Ana hat **yatay kutu (HBB)**. OBB poligonları, 4 köşeyi kapsayan en küçük eksen hizalı dikdörtgene çevrilir ve 100 px kenarlık kırpımından sonra görüntü sınırına kırpılır (FR-D2, FR-D3). OBB, E11 ek deneyi olarak kalır (YOLO26-OBB, sadece IR).
