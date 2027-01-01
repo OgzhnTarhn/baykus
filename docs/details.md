@@ -130,7 +130,7 @@ DroneVehicle'da eğitilen modeller hiç görmediği M3OT verisinde. M3OT'ta RGB 
 hizalı değil (ortanca IoU 0,35); iki kamerayı birlikte kullanan modeller bundan etkileniyor. Ayrıntı:
 [docs/data/m3ot.md](data/m3ot.md)
 
-## Faz 2: kamera bozulunca fark etmek (olumsuz sonuç)
+## Faz 2-3: kamera bozulunca fark etmek (val'de başarılı)
 
 Soru: sevk edilen E3c, bir kamera **bozuk veri** verirken çöküyor (IR 40 piksel kayınca val mAP50 9,0),
 ama IR'yi hiç vermemek 72,0 alıyor. Yeniden eğitmeden, her karede iki kameranın sağlığını ölçüp bozuk
@@ -140,6 +140,18 @@ Yöntem: kare başına kural tabanlı ölçüler (gürültü, bulanıklık, parl
 eşikler yalnız train'den; kapı zararlı kamerayı ön işlemeden önce sıfırlıyor. Kabul ölçütleri ölçümden
 önce sabitlendi ([tasarım](design/faz2.md) §6).
 
+**Şimdiki kapı (Faz 3, val) üç kabul ölçütünün üçünü de geçti:**
+
+| mAP50 (IR etiketleri) | E3c | E3c + kapı | Fark [%95 GA] |
+|---|---|---|---|
+| Bozuk IR, val (gürültü σ 20, kayma 20 / 40 px; ortalama) | 29,7 | 63,5 | **+33,8** [+31,3; +36,7] |
+| Temiz val | 85,1 | 84,8 | **−0,2** [−0,5; −0,0] |
+
+Temiz karede yanlış alarm %0,7 (sınır %2). Kaynak: `results/health/gate_model_val.json`,
+[docs/system.md](system.md#kare-kuralıyla-kapı-dronevehicle-val).
+
+**İlk sürüm (Faz 2):**
+
 | mAP50 (IR etiketleri) | E3c | E3c + kapı | Fark [%95 GA] |
 |---|---|---|---|
 | Bozuk IR, val (gürültü σ 20, kayma 20 / 40 px; ortalama) | 29,7 | 70,4 | **+40,7** [+38,3; +43,1] |
@@ -147,12 +159,15 @@ eşikler yalnız train'den; kapı zararlı kamerayı ön işlemeden önce sıfı
 | Temiz val | 85,1 | 82,0 | **−3,1** [−4,4; −1,8] |
 | Temiz test | 82,5 | 79,2 | **−3,3** [−3,9; −2,8] |
 
-Kapı bozuk IR'de çok işe yarıyor, ama temiz karelerin %4'ünde yanlış tetikleniyor ve bu kareler pahalı.
-Önceden yazılan kurala göre bu **başarısızlık**: kapı temiz veride sistemi kötüleştiriyor. Neden
-bulundu: yanlış alarmların hepsi "IR hizasız" ve %80'i karanlık gece karesi; RGB karanlıkken iki
+İlk sürüm temiz karelerin %4'ünde yanlış tetikleniyordu ve bu kareler pahalıydı; temiz veri ölçütünü geçmedi.
+Neden bulundu: yanlış alarmların hepsi "IR hizasız" ve %80'i karanlık gece karesi; RGB karanlıkken iki
 kameranın kenarları eşleşmiyor (faz korelasyonu yanıtı 0,05; normalde 0,56) ve kayma kestirimi anlamsız
-bir değer buluyor. Düzeltme (zayıf eşleşmede hizasızlık kararı vermemek) Faz 3'e önceden kaydedildi;
-val'e bakılarak bulunduğu için burada ölçülmedi.
+bir değer buluyor. Faz 3'te zayıf eşleşmede hizasızlık kararı vermeyen bir kural eklendi; eşiği train'den
+seçildi.
+
+Sınırlar: düzeltilmiş kural val sonuçları görülerek tasarlandı ve yalnız val'de, PyTorch modeliyle ölçüldü;
+test seti daha önce kullanıldığı için testte ölçülmedi. 20 piksellik kaymanın aydınlıkta %93,4'ü, karanlıkta
+%58,8'i yakalanıyor. Kapı varsayılan olarak yalnız uyarıyor.
 
 Güven kalibrasyonu (sevk edilen ONNX FP32, test): ECE 0,080 → 0,007. Kalibrasyon skorları 80 değere
 indirdiği için eşit skorlar sıralamayı bozup mAP50'yi 0,11 puan düşürüyor (önceden yazılan sınır 0,1);
