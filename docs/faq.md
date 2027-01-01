@@ -51,10 +51,16 @@ iz boyunca oylarından alındı ve kör insan denetimiyle sınandı (doğruluk 0
 eşikler ölçümden önce yazıldı ve kayıtlı; (3) her sayı commit'i, config'i ve seed'iyle bir JSON dosyasında.
 Güven aralıkları görüntü düzeyinde bootstrap ile. Kısıtı da açık: her model tek seed'le eğitildi.
 
+**Sensör sağlığı kapısı çalışıyor mu?**
+Evet, val'de başarılı: üç kabul ölçütünün üçünü de geçti. Bozuk IR'de mAP50'yi 33,8 puan artırıyor, temiz veride
+0,2 puan kaybettiriyor, yanlış alarm %0,7. İlk sürüm temiz val'de 3,1 puan kaybettiriyordu; yanlış alarmların %80'i
+karanlık gece karesiydi. Zayıf eşleşmede "IR hizasız" kararı vermeyen, eşiği train'den seçilen bir kuralla düzeldi.
+Kural yalnız val'de, PyTorch modeliyle ölçüldü; test seti daha önce kullanıldığı için testte ölçülmedi.
+[system.md](system.md#kare-kuralıyla-kapı-dronevehicle-val), ilk sürüm: [health.md](health.md)
+
 **Başarısız olan bir şey oldu mu?**
-Evet, iki tane yazıldı. (1) Faz 2'nin sensör sağlığı kapısı bozuk IR'de +25,7 puan kazandırdı ama temiz
-veride 3,3 puan kaybettirdi, önceden yazılan kurala göre başarısız sayıldı; neden de bulundu: yanlış alarmların
-%80'i karanlık gece karesi. [health.md](health.md) (2) Faz 4'te "hareketli / duran ayrımı çalışıyor" iddiası
+Evet. Sağlık kapısının ilk sürümü ölçütleri geçmedi ve düzeltildi (yukarıda).
+Faz 4'te "hareketli / duran ayrımı çalışıyor" iddiası
 kurulamadı, çünkü test dizilerinde duran araç yoktu. [ADR 0009](adr/0009-motion-eval.md)
 
 **Hareket kararının doğruluğunu etiket olmadan nasıl ölçtünüz?**
