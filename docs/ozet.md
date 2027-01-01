@@ -3,6 +3,9 @@
 > **Tarih:** 2026-10-18 · **Dal:** `f3` · Bu belge, projeye ara verip dönen biri için tek oturumda
 > okunacak bir özet. Ayrıntı her bölümün sonundaki bağlantılarda. Buradaki her sayı başka bir belgeden
 > (README, `docs/results*.md`, `docs/health.md`, `docs/experiments.md`) alındı; yeni ölçüm yok.
+>
+> **Güncelleme (2027-01-02):** proje `v1.0.0` ile bitti. Faz tablosu (§1) ve sağlık kapısı (§5) güncellendi; öbür
+> bölümler 18 Ekim 2026'daki hâliyle duruyor. Güncel durum: [README.md](../README.md), [details.md](details.md).
 
 ---
 
@@ -19,12 +22,10 @@ Proje 5 faza bölünmüş durumda (ADR 0006):
 | Faz | İçerik | Durum |
 |---|---|---|
 | 1. Çekirdek | Veri, modeller (E1-E4b), sağlamlık, M3OT testi, edge ölçümü | ✅ Bitti (`v0.1.0`) |
-| 2. Güvenilirlik | Kamera sağlığını kare kare ölçen kapı + güven kalibrasyonu | ✅ Bitti, **olumsuz sonuç** (`v0.1.1`) |
-| 3. Sistem | C++ motoru, takip, operatör ekranı, Docker (internetsiz) | 📝 Tasarım yazıldı, **senin onayını bekliyor** |
-| 4. Hareketli hedef | Kamera hareketi telafisi, hareketli/duran araç ayrımı | Bekliyor |
-| 5. Sunum | README, demo videosu, teknik yazı | Bekliyor |
-
-Takvimin yaklaşık **7 hafta önündeyiz** (spec'te Faz 3 7 Aralık'ta başlıyordu).
+| 2. Güvenilirlik | Kamera sağlığını kare kare ölçen kapı + güven kalibrasyonu | ✅ Bitti (`v0.1.1`); kapı Faz 3'te düzeltildi, **val'de başarılı** |
+| 3. Sistem | C++ motoru, takip, operatör ekranı, Docker (internetsiz) | ✅ Bitti (`v0.2.0`) |
+| 4. Hareketli hedef | Kamera hareketi telafisi, hareketli/duran araç ayrımı | ✅ Bitti (`v0.3.0`) |
+| 5. Sunum | README, GIF, `details.md`, `faq.md` (video ve teknik yazı yapılmadı) | ✅ Bitti (`v1.0.0`) |
 
 ---
 
@@ -61,7 +62,7 @@ Bekleyen push (sen "at" dersen yapılır): `git push origin f3 v0.1.1`
 | **p50 / p95** | Gecikmenin ortancası / karelerin %95'inin altında kaldığı süre. p95 takılmaları gösterir. | Hedef: p95 ≤ 100 ms |
 | **Letterbox** | Görüntüyü oranını bozmadan 640×640'a sığdırıp kenarları gri (114) doldurmak. | Ön işleme; C++'ta birebir aynı olmalı |
 | **Sağlamlık paketi** | Görüntüleri bilerek bozup (karartma, gürültü, bulanıklık, kayma, kamera kaybı) doğruluğu ölçmek. | `baykus-robust`, 16 koşul |
-| **Kapı (gate)** | Faz 2: her karede kameranın sağlığını ölçüp bozuksa o kanalı modele **sıfır** olarak vermek. | Olumsuz sonuç verdi |
+| **Kapı (gate)** | Faz 2: her karede kameranın sağlığını ölçüp bozuksa o kanalı modele **sıfır** olarak vermek. | Düzeltilmiş hâli val'de başarılı |
 | **Kalibrasyon / ECE** | Modelin "%80 eminim" dediği tespitlerin gerçekten %80'i doğru mu? ECE bu sapmanın ölçüsü (0 = mükemmel). İzotonik regresyonla düzeltilir. | 0,080 → 0,007 |
 | **Youden J** | Bir eşik seçme kuralı: doğru pozitif oranı − yanlış pozitif oranı en büyük olan eşik. | Faz 2 eşikleri |
 | **ByteTrack** | Kareler arası araç takibi: Kalman filtresi (hareket tahmini) + Macar algoritması (eşleştirme). | Faz 3'te C++'ta yazılacak |
@@ -133,7 +134,7 @@ Ayrıntı: [README.md](../README.md), [results-test.md](results-test.md), [robus
 
 ---
 
-## 5. Faz 2 — kamera bozulunca fark etmek (olumsuz sonuç)
+## 5. Faz 2-3 — kamera bozulunca fark etmek (val'de başarılı)
 
 **Soru:** E3c, IR kamera **bozuk veri** verirken çöküyor (IR 40 px kayınca val 9,0), ama IR'yi hiç
 vermemek 72,0 alıyor. Yeniden eğitmeden, her karede kameraların sağlığını ölçüp bozuk olanı modele
@@ -143,6 +144,18 @@ vermeyen bir kapı bu farkı kapatır mı?
 RGB–IR kayması (kenar haritalarında faz korelasyonu) ölçülüyor; eşikler yalnız train'den (Youden J).
 Bozuk bulunan kanal ön işlemeden önce sıfırlanıyor. Kabul ölçütleri ölçümden önce sabitlendi.
 
+**Şimdiki kapı (Faz 3, val) üç kabul ölçütünün üçünü de geçti:**
+
+| mAP50 | E3c | E3c + kapı | Fark [%95 GA] |
+|---|---|---|---|
+| Bozuk IR, val (ortalama) | 29,7 | 63,5 | **+33,8** [+31,3; +36,7] |
+| Temiz val | 85,1 | 84,8 | **−0,2** [−0,5; −0,0] |
+
+Temiz karede yanlış alarm %0,7. Yalnız val'de, PyTorch modeliyle ölçüldü; testte ölçülmedi
+([system.md](system.md#kare-kuralıyla-kapı-dronevehicle-val)).
+
+**İlk sürüm (Faz 2):**
+
 | mAP50 | E3c | E3c + kapı | Fark [%95 GA] |
 |---|---|---|---|
 | Bozuk IR, val (ortalama) | 29,7 | 70,4 | **+40,7** [+38,3; +43,1] |
@@ -150,20 +163,19 @@ Bozuk bulunan kanal ön işlemeden önce sıfırlanıyor. Kabul ölçütleri öl
 | Temiz val | 85,1 | 82,0 | **−3,1** [−4,4; −1,8] |
 | Temiz test | 82,5 | 79,2 | **−3,3** |
 
-**Sonuç:** kapı bozuk IR'de çok işe yarıyor ama temiz karelerin **%4,1'inde yanlış alarm** veriyor ve
-temiz veride sistemi 3 puan kötüleştiriyor → önceden yazılan kurala göre **başarısız**
-(Kabul 1 ❌, 2 ✅, 3 ❌).
+**İlk sürümün sonucu:** kapı bozuk IR'de çok işe yarıyordu ama temiz karelerin %4,1'inde yanlış alarm veriyor ve
+temiz veride sistemi 3 puan kötüleştiriyordu (Kabul 1 ❌, 2 ✅, 3 ❌).
 
 **Neden bulundu:** yanlış alarmların hepsi "IR hizasız", %80'i **karanlık gece**. RGB karanlıkken iki
 kameranın kenarları eşleşmiyor, faz korelasyonunun güven yanıtı çok düşük (0,05; normalde 0,56) ve
-kayma kestirimi anlamsız bir sayı buluyor. Önerilen düzeltme: *yanıt zayıfsa hizasızlık kararı verme*.
-Val'e bakılarak bulunduğu için Faz 2'de ölçülmedi, **Faz 3'e devredildi** (senin kararın).
+kayma kestirimi anlamsız bir sayı buluyor. Faz 3'teki düzeltme: *yanıt zayıfsa hizasızlık kararı verme*; eşik
+train'den seçildi, kural val sonuçları görülerek tasarlandı.
 
 **Kalibrasyon:** ECE 0,080 → 0,007 (çok iyi), ama kalibre skorlar 80 farklı değere indiği için eşit
 skorlar sıralamayı bozup mAP'yi 0,11 puan düşürüyor (sınır 0,1) → Kabul 4 ❌. Eşitlikte ham skorla
 sıralayınca kayıp sıfır; bu da Faz 3'e devredildi.
 
-Neden önemli: olumsuz sonucu dürüstçe, nedeniyle birlikte raporlamak mülakatta güçlü bir hikâye.
+Neden önemli: ilk sürüm ölçütü geçmedi, nedeni bulundu, kural düzeltildi ve yeniden ölçüldü.
 Ayrıntı: [health.md](health.md), [design/faz2.md](design/faz2.md).
 
 ---
@@ -258,22 +270,20 @@ Faz 3'te ADR 0008 (takip değerlendirmesi) eklenecek.
 
 ## 10. Açık uçlar ve ertelenenler
 
-- **Kapı düzeltmesi** (yanıt koruması) ve **kalibrasyonda eşitlik sıralaması** → Faz 3 tasarımında.
+- **Kapı düzeltmesi** (yanıt koruması) ve **kalibrasyonda eşitlik sıralaması** → Faz 3'te yapıldı.
 - **ONNX ≈ 1 puan farkı:** nedeni tam ölçülmedi; dikdörtgen 640×512 export Faz 5 tamponuna.
 - **Donmuş kare tespiti** → Faz 4 (video altyapısıyla).
 - **RTX 4060:** laptopta var ama hedef donanım CPU; isteğe bağlı satır, Faz 3'te yok.
 - **Sınırlamalar:** tek seed (seed varyansı GA'larda yok); val sayıları seçimler yüzünden iyimser;
   M3OT kareleri ardışık video olduğu için oradaki GA'lar iyimser.
-- README'nin üstündeki durum satırı hâlâ "`v0.1.0` — Faz 1" diyor; Faz 2 bölümü eklenmiş ama başlık
-  güncellenmemiş (küçük düzeltme).
 
 ---
 
 ## 11. Daha derine inmek istersen — okuma sırası
 
 1. [README.md](../README.md) — sonuç tabloları, 10 dakika.
-2. [design/faz3.md](design/faz3.md) — onaylaman gereken belge, 20 dakika.
-3. [health.md](health.md) — Faz 2'nin olumsuz sonucu ve nedeni.
+2. [design/faz3.md](design/faz3.md) — Faz 3 tasarımı, 20 dakika.
+3. [health.md](health.md) — sağlık kapısının ilk sürümü; düzeltilmiş hâli [system.md](system.md).
 4. [experiments.md](experiments.md) — her deneyin hipotezi, kurulumu, sonucu, kararı (tarih sırasıyla).
 5. [adr/](adr/) — neden böyle seçtik.
 6. [spec.md](spec.md) — bütün proje tanımı (uzun; §1-2 ve §22 yeterli).
