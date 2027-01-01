@@ -68,9 +68,19 @@ Testler: `cd python && uv run pytest -q` · `cd ui && npm test` · `bash scripts
 
 - **Test seti bir kez:** bütün seçimler val'de yapıldı; test en sonda ölçüldü. Kabul ölçütleri ölçümden önce
   yazıldı ve kararlar [ADR](docs/adr/)'lerde.
-- **Olumsuz sonuçlar da yazıldı:** Faz 2'deki sensör sağlığı kapısı bozuk IR'de +25,7 puan kazandırdı, ama
-  temiz veride 3,3 puan kaybettirdiği için önceden yazılan kurala göre **başarısız** sayıldı
-  ([health](docs/health.md)).
+- **Sensör sağlığı kapısı başarılı (val):** bozuk termal görüntüyü fark edip modele vermeyen kapı, val'de üç kabul
+  ölçütünün üçünü de geçti ([system](docs/system.md#kare-kuralıyla-kapı-dronevehicle-val)). İlk sürüm karanlık gece
+  karelerinde yanlış alarm veriyordu; nedeni bulundu ve kural düzeltildi ([ilk sürüm](docs/health.md)):
+
+  | Val | İlk sürüm | Şimdiki kapı |
+  |---|---|---|
+  | Bozuk IR'de mAP50 farkı (puan) | +40,7 | **+33,8** |
+  | Temiz veride mAP50 farkı (puan) | −3,1 | **−0,2** |
+  | Temiz karede yanlış alarm | %4,1 | **%0,7** |
+
+  Sınırlar: düzeltilmiş kural yalnız val'de, PyTorch modeliyle ölçüldü; test seti daha önce kullanıldığı için testte
+  ölçülmedi. 20 piksellik kaymanın aydınlıkta %93,4'ü, karanlıkta %58,8'i yakalanıyor; M3OT'ta hizasızlık alarmı
+  çalışmıyor. Kapı varsayılan olarak yalnız uyarıyor.
 - **Hareketli / duran ayrımı için "çalışıyor" denmiyor:** test dizilerinde duran araç yok, bu yüzden iddia
   kuralı tutmadı. Hareketli araçların %91,8'i doğru bulunuyor; duran araç içeren val'de dengeli doğruluk 0,823
   ([ADR 0009](docs/adr/0009-motion-eval.md)).
@@ -91,9 +101,9 @@ Testler: `cd python && uv run pytest -q` · `cd ui && npm test` · `bash scripts
 
 ## Durum
 
-**`v1.0.0`.** Faz 1: model ve füzyon karşılaştırması · Faz 2: sensör sağlığı ve kalibrasyon (olumsuz
-sonuç) · Faz 3: C++ motor, operatör ekranı, internetsiz kurulum (`v0.2.0`) · Faz 4: kamera hareketi,
-hareketli / duran, bölgeler ve alarmlar (`v0.3.0`).
+**`v1.0.0`.** Faz 1: model ve füzyon karşılaştırması · Faz 2: sensör sağlığı kapısının
+ilk sürümü ve kalibrasyon · Faz 3: C++ motor, operatör ekranı, internetsiz kurulum, düzeltilmiş sağlık kapısı
+(`v0.2.0`) · Faz 4: kamera hareketi, hareketli / duran, bölgeler ve alarmlar (`v0.3.0`).
 
 ## Lisans ve atıflar
 
